@@ -1,0 +1,6 @@
+@CinemaCoursework_HostAddress = http://localhost:5195
+
+GET {{CinemaCoursework_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

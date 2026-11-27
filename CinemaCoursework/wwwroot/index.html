@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кінотеатр — Інформаційна система</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="header">
+    <h1>🎬 Кінотеатр</h1>
+</header>
+
+<main class="container">
+    <section class="panel">
+        <h2>Пошук сеансів</h2>
+        <div class="row">
+            <input type="text" id="searchInput" placeholder="Назва фільму або жанр..." />
+            <button id="searchBtn">Знайти</button>
+            <button id="resetSearchBtn" class="secondary">Скинути</button>
+        </div>
+    </section>
+
+    <div class="grid-2">
+        <section class="panel">
+            <h2>Додати фільм</h2>
+            <form id="movieForm" class="stack">
+                <input type="text" id="movieTitle" placeholder="Назва фільму" required />
+                <input type="text" id="movieGenre" placeholder="Жанр (напр. Трилер)" value="Драма" required />
+                <input type="number" id="movieDuration" placeholder="Тривалість (хв)" value="120" min="1" required />
+                <input type="number" id="movieRating" placeholder="Вікове обмеження" value="16" min="0" required />
+                <button type="submit">Зберегти фільм</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Створити сеанс</h2>
+            <form id="screeningForm" class="stack">
+                <select id="screeningMovie"></select>
+                <select id="screeningHall"></select>
+                <input type="datetime-local" id="screeningTime" required />
+                <input type="number" id="screeningPrice" placeholder="Ціна квитка (грн)" value="180" step="0.01" required />
+                <button type="submit">Додати сеанс</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="panel">
+        <h2>Афіша та сеанси</h2>
+        <div id="screeningsList" class="cards"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Купити квиток</h2>
+        <form id="ticketForm" class="row wrap">
+            <select id="ticketScreening"></select>
+            <input type="text" id="customerName" placeholder="Ім'я глядача" required />
+            <input type="number" id="seatNumber" placeholder="№ місця" min="1" required />
+            <button type="submit">Оформити квиток</button>
+        </form>
+        <div id="message" class="message"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Продані квитки</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Фільм</th>
+                <th>Зал</th>
+                <th>Час</th>
+                <th>Місце</th>
+                <th>Глядач</th>
+                <th>Ціна</th>
+                <th>Дія</th>
+            </tr>
+            </thead>
+            <tbody id="ticketsTableBody"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
